@@ -134,8 +134,6 @@ foreach v of local rules2 {
 local b_dem "ld_apps_l1 ld_apps1_l1 ld_wait_l1 d_score1_l1"
 local b_acc "m_acred_carr m_acred_inst m_acred_inst_years m_ltuition m_diurno m_duration"
 local b_cmp "x_exp_broad x_cumexp_broad x_exp_cos x_cumexp_cos"
-local b_fin0 "f_lpc_exp f_lpc_capital f_lpc_acad f_lpc_ovh f_lexp"
-local b_fin1 "f_lpc_exp_l1 f_lpc_capital_l1 f_lpc_acad_l1 f_lpc_ovh_l1 f_lexp_l1"
 foreach b in dem acc cmp {
     local c_`b' ""
     foreach v of local b_`b' {

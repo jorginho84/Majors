@@ -3557,6 +3557,100 @@ For inframarginal student $i$ in program $p$, admission year $t$ (the entering c
 \end{frame}
 
 %--------------------------------------------------------
+% code/04_rdd/Inframarginals/56_design5_balance_cpt_onebyone.do (issue #10; key rows)
+\begin{frame}[label=d5-balance-cpt]{Design V: which program-year control cleans the balance?}
+{\scriptsize Balance regressions of specification (a), adding the ten program-year controls one at a time, by block and all together; $g$ per ten seats. Dropping one at a time: \hyperlink{d5-app-balance-cpt-drop}{\color{blue}appendix}.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=0.93\textwidth, max totalheight=0.39\textheight}
+\input{../../output/inframarginal/tables/im_d5_balance_cpt_key.tex}
+\end{adjustbox}
+
+\vspace{0.02cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Demand in $t-1$}, the year before $t$: log applicants alone takes the index from 0.042/0.044 to 0.018/0.019 (first three / program set), about what all ten give (0.016/0.015).
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Accreditation}: only its years matter (alone, 0.034; dropping them, 0.016 $\to$ 0.021). Popular programs open more seats and attract better students. PSU barely moves: \hyperlink{d5-app-balance-psu-q5}{\color{blue}quintiles}.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Index: predicted graduation from PSU, NEM, female, school type, BEA and applications in the ROL (pp). NEM and PSU in points. Each control with its missing indicator. The other five controls (program and institution accreditation, tuition, day programs, duration) leave the index unchanged alone (main ROL: 0.074--0.078 vs.\ 0.075; same under the other two). Samples as in the \hyperlink{d5-balance}{\color{blue}balance table}. SE by program-year.}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/62_design5_two_controls.do (issue #10)
+\begin{frame}[label=d5-two-ctrl-balance]{Design V: two program-year controls instead of ten, balance}
+{\scriptsize The \hyperlink{d5-balance}{\color{blue}balance table} with only the two program-year controls that move it (\hyperlink{d5-balance-cpt}{\color{blue}previous slide}): the \textbf{log of applicants to the program in $t-1$} and the \textbf{years of institutional accreditation}.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.51\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_balance_two_controls.tex}
+\end{adjustbox}
+\par\vspace{0.1cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Two do what ten do}: index 0.075 $\to$ 0.032 in (2) (0.034 with ten); NEM 0.97 $\to$ 0.44 (0.45).
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item In (6) and (9) only PSU (0.11--0.13**) and applications remain imbalanced.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Change per ten seats in each row's unit (pp for \% rows). Program and ROL FE in every column; each control with its missing indicator; each ROL its own non-singleton sample. Column (1), (4), (7) as in the balance table. SE by program-year. Index, NEM and PSU with none, two or ten controls side by side: \hyperlink{d5-app-two-ctrl}{\color{blue}appendix}.}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/62_design5_two_controls.do (issue #10; none and all ten from 48s)
+\begin{frame}[label=d5-two-ctrl-2sls]{Design V: two program-year controls instead of ten, 2SLS}
+{\scriptsize The 2SLS of the \hyperlink{d5-results}{\color{blue}results slide} with no program-year controls, with the two that matter (log applicants in $t-1$, years of institutional accreditation), or with all ten.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=0.92\textwidth, max totalheight=0.47\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_two_controls_2sls.tex}
+\end{adjustbox}
+\par\vspace{0.12cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Any university}: 0.23--0.36, significant in every column, whatever the controls.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Program}: with year FE, between none and ten (main 0.65 / 0.58 / 0.42); with U, F $\times$ yr, $\approx$ 0.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} $n_{pt}$ instrumented by $Z_{pt}$; pp per ten entrants. Individual controls (PSU, NEM, female, school type), program and ROL FE in every column. KP F 440--854. SE by program-year.}
+\end{frame}
+
+%--------------------------------------------------------
 % code/04_rdd/Inframarginals/51_design5_balance_rolctrl.do (issue #10; replaces 40b)
 \begin{frame}[label=d5-balance-psu]{Design V: balance controlling for PSU}
 {\scriptsize Is the imbalance only about PSU? The \hyperlink{d5-balance}{\color{blue}balance table} adding the student's PSU score (linear, with a missing indicator): $x_i = g\,Z_{pt} + h\,\text{PSU}_i + c_{pt}'\alpha + \text{FE} + \psi_{ROL(i)} + u_i$.\par}
@@ -3586,9 +3680,132 @@ For inframarginal student $i$ in program $p$, admission year $t$ (the entering c
 \end{column}
 \end{columns}
 
-\parbox{0.97\textwidth}{\tiny \textit{Notes:} Change per ten seats in each row's unit (pp for \% rows). Columns, samples and controls as in the balance table, plus PSU. SE clustered by program-year.}
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Change per ten seats in each row's unit (pp for \% rows). Columns, samples and controls as in the balance table, plus PSU. SE by program-year. 2SLS with PSU quantiles: \hyperlink{d5-results-psu-q}{\color{blue}next slide}; this table with \hyperlink{d5-app-balance-psu-q5}{\color{blue}quintiles}, \hyperlink{d5-app-balance-psu-q10}{\color{blue}deciles} (appendix).}
 \end{frame}
 
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/59_design5_psu_quantiles.do (issue #10; linear rows from 48t)
+\begin{frame}[label=d5-results-psu-q]{Design V: results with PSU in quintiles or deciles}
+{\scriptsize The 2SLS of the \hyperlink{d5-results}{\color{blue}results slide} with dummies for PSU quintiles or deciles (within year) instead of the linear PSU control.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=0.92\textwidth, max totalheight=0.47\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_psu_quantiles.tex}
+\end{adjustbox}
+\par\vspace{0.15cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Nothing changes}: coefficients move in the third decimal; any university 0.23--0.37, significant everywhere.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item With PSU quantiles, (c) is balanced but for applications in the ROL (\hyperlink{d5-app-balance-psu-q5}{\color{blue}quintile balance}).
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} pp per ten entrants. Program and ROL FE, NEM, female, school type. SE by program-year. Appendix: balance with \hyperlink{d5-app-balance-psu-q5}{\color{blue}quintiles}, \hyperlink{d5-app-balance-psu-q10}{\color{blue}deciles}; \hyperlink{d5-app-balance-index-psuq}{\color{blue}index}.}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/60c_design5_heterogeneity_deck_tables.do (issue #10; estimates from 60)
+\begin{frame}[label=d5-het-size]{Design V: heterogeneity by program size}
+{\scriptsize The 2SLS of the \hyperlink{d5-results}{\color{blue}results slide}, estimated separately in small and large programs (mean entrants in 2007--2016, below or above the median program, 52).\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=0.92\textwidth, max totalheight=0.54\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_het_size_deck.tex}
+\end{adjustbox}
+\par\vspace{0.12cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Large programs}: any university 0.21--0.35 under every ROL; program graduation significant only with program set (0.89**, 0.58*).
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Small programs}: imprecise (SE 0.5--1.1). No difference is significant.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Each cell: 2SLS in the row's group; individual controls, program and ROL FE in every column; each ROL its own non-singleton sample. Difference SE: $\sqrt{se_1^2+se_0^2}$ (disjoint programs). SE by program-year. With any higher education: \hyperlink{d5-app-het-size}{\color{blue}appendix}.}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/60c_design5_heterogeneity_deck_tables.do (issue #10; estimates from 60b)
+\begin{frame}[label=d5-het-sel]{Design V: heterogeneity by program selectivity}
+{\scriptsize Each program is classified once by the mean PSU of all its admitted applicants in 2007--2009 (first three years if it starts later); the 2SLS is then estimated in each tercile on cohorts 2007--2016.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=0.92\textwidth, max totalheight=0.56\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_het_sel_deck.tex}
+\end{adjustbox}
+\par\vspace{0.12cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Most selective tercile}: any university 0.29--0.44*** under every ROL; program 0.13--0.41, 0.65--0.89* with program set.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Terciles 1--2}: seats barely move entrants (0.28--0.51 vs.\ 0.93--0.97); imprecise. No difference is significant.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Mean admitted PSU by tercile: 535 / 581 / 653. Controls and FE as in the \hyperlink{d5-het-size}{\color{blue}previous slide}. Difference SE: $\sqrt{se_3^2+se_1^2}$. SE by program-year. Terciles of the admission cutoff: \hyperlink{d5-app-het-sel}{\color{blue}appendix}.}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/58_design5_transfers_retakes.do (issue #10; outcomes from 02_build/22)
+\begin{frame}[label=d5-switch-psu]{Design V: switching program and retaking the PSU}
+{\scriptsize The 2SLS of the \hyperlink{d5-results}{\color{blue}results slide} with two new outcomes: switching program (origin = the program enrolled in $t$) and taking the PSU again in the next two years.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.41\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_transfers_retakes_deck.tex}
+\end{adjustbox}
+\par\vspace{0.1cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Switching: no}. In $t+1$ or within two years, $-$0.14 to 0.13, ns (only external switches, program set, 0.10**).
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{PSU retake: slightly up}. $t+1$ or $t+2$: 0.11--0.21 pp on a 15--19\% mean ($\approx$1\% relative per ten entrants), mostly in $t+1$.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} pp per ten entrants. Switching: MINEDUC enrollment vs.\ the origin program (found for 99\% of enrolled). PSU: valid score (language-math and at least one elective $>0$) in $t+1$ or $t+2$; registered: as the RDD outcome. With origin by DEMRE code only, switching within two years is negative (main $-$0.24**). SE by program-year. Year by year: \hyperlink{d5-app-switch-byyear}{\color{blue}switching}, \hyperlink{d5-app-psu-byyear}{\color{blue}PSU} (appendix).}
+\end{frame}
 
 %--------------------------------------------------------
 % code/04_rdd/Inframarginals/52_design5_leadlag_rolctrl.do (issue #10)
@@ -3609,7 +3826,7 @@ For inframarginal student $i$ in program $p$, admission year $t$ (the entering c
 \scriptsize
 \vspace{-0.15cm}
 \[
-y_i = \textstyle\sum_{k=-3}^{3} \gamma_k Z_{p,t+k} + x_i'\delta + c_{pt}'\alpha + \text{FE} + e_i
+y_i = \textstyle\sum_{k=-3}^{3} \gamma_k Z_{p,t+k}/10 + x_i'\delta + c_{pt}'\alpha + \text{FE} + e_i
 \]
 \vspace{-0.4cm}
 
@@ -3617,12 +3834,40 @@ $\gamma_k$: change in graduation from the program within 8 years of a student en
 \begin{itemize}
     \setlength{\itemsep}{0pt}
     \item \textbf{Entrants} (not shown): ten more seats in $t$ bring 7.9--8.8 entrants; seats in $t-1$ add none (0.1--0.4, ns).
-    \item \textbf{Graduation}: ten more seats in $t-1$, the year before entry, raise graduation by 1.2--1.9 pp under every ROL and specification, more than seats in $t$ (0.7--0.9); future years $\approx$ 0. Controls and FE do not remove it (main: 1.14 without them; 1.30 and 1.16 with them): not a university- or field-wide shock (e.g.\ revenue), nor observable composition (\hyperlink{d5-tm1-uniyear}{\color{blue}appendix}).
+    \item \textbf{Graduation}: ten more seats in $t-1$, the year before entry, raise graduation by 1.2--1.9 pp under every ROL and specification, more than seats in $t$ (0.7--0.9); future years $\approx$ 0. Controls and FE do not remove it (main: 1.14 without them; 1.30 and 1.16 with them): not a university- or field-wide shock (e.g.\ revenue; \hyperlink{d5-tm1-uniyear}{\color{blue}appendix}), nor observable composition (\hyperlink{d5-leadlag-comp}{\color{blue}next slide}).
 \end{itemize}
 
 \parbox{0.97\textwidth}{\tiny \textit{Notes:} Bars: 95\% CI. Cohorts 2010--2016. $x_i$: individual controls; $c_{pt}$: program-year controls as in the results slide. Left: program, year, ROL FE; right: program, university $\times$ year, field $\times$ year, ROL FE. SE by program-year. Students: 176,827 / 129,953 / 67,446.}
 \end{frame}
 
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/52b_design5_leadlag_composition.do (issue #10)
+\begin{frame}[label=d5-leadlag-comp]{Design V: do last year's seats bring better students?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\centering
+{\scriptsize \textbf{PSU, entering cohort (points)}}\\
+\includegraphics[width=0.72\linewidth]{../../output/inframarginal/figures/im_d5_leadlag_psu_s2.pdf}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+{\scriptsize \textbf{Predicted graduation, entering cohort (pp)}}\\
+\includegraphics[width=0.72\linewidth]{../../output/inframarginal/figures/im_d5_leadlag_yhat_s2.pdf}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Each marker is $\gamma_k$ from $x_i = \sum_{k=-3}^{3} \gamma_k Z_{p,t+k}/10 + c_{pt}'\alpha + \phi_p + \phi_t + \phi_{ROL(i)} + e_i$, one regression per ROL FE (colors), with $x_i$ the PSU (points, left) or the predicted graduation (pp, right) of student $i$ entering in $t$: change per ten more seats in $t+k$, other years' seats fixed. Specification (b): program, year and ROL FE and program-year controls; no individual controls (the outcome is the student's own characteristic). Predicted graduation: fitted value of graduation from the program within 8 years on PSU, NEM, female and school type; same y-axis as the graduation figures of the \hyperlink{d5-leadlag-joint}{\color{blue}previous slide}. Bars: 95\% CI; SE by program-year. Cohorts 2010--2016. With U, F $\times$ yr and NEM: \hyperlink{d5-app-leadlag-comp}{\color{blue}appendix}.}
+
+\vspace{0.1cm}
+\scriptsize
+The \hyperlink{d5-leadlag-joint}{\color{blue}distributed lag} with the characteristics of the cohort entering in $t$ as outcome, instead of its graduation.
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{PSU}: seats in $t-1$, the year before entry, do not move it ($-$0.15 to +0.09 points, ns); neither do seats in $t$.
+    \item \textbf{Predicted graduation}: +0.03 to +0.05 pp per ten seats in $t-1$, against +1.3 to +1.9 pp of actual graduation (about 3\%). Better students do not explain the $t-1$ result.
+\end{itemize}
+\end{frame}
 
 %--------------------------------------------------------
 % code/04_rdd/Inframarginals/45_finance_seats_rf.do (needs 01_clean/08, 02_build/17, 18)
@@ -3774,10 +4019,10 @@ $p$ (equal): Wald test in the pooled model fully interacted with the group.
 \footnotesize
 Ten more entrants in a program, for its inframarginal students (the three ROL agree unless noted):
 \begin{itemize}
-    \setlength{\itemsep}{4pt}
+    \setlength{\itemsep}{3pt}
     \item \textbf{Graduation from the enrolled program}: +0.6 to +0.9 pp with program and year FE; smaller and not significant with program-year controls, about zero with university, field $\times$ year FE (\hyperlink{d5-results}{\color{blue}results}).
     \item \textbf{Graduation from a program entered in $t$, any university or HE}: +0.24 to +0.36 pp in every specification. Any title (also programs entered later) and the income rank of the title: about zero (\hyperlink{d5-incrank}{\color{blue}income rank}).
-    \item \textbf{Balance}: the program-year controls bring the index close to zero; small imbalance remains in NEM (main ROL) and PSU (finer ROL) (\hyperlink{d5-balance}{\color{blue}balance}).
+    \item \textbf{Balance}: the program-year controls bring the index close to zero, mostly through applicants the year before (\hyperlink{d5-balance-cpt}{\color{blue}one at a time}); small imbalance remains in NEM (main ROL) and PSU (finer ROL) (\hyperlink{d5-balance}{\color{blue}balance}). With PSU in quintiles (as control and in the index), specification (c) is balanced under every ROL but for applications in the ROL, with the same 2SLS (\hyperlink{d5-results-psu-q}{\color{blue}PSU quintiles}).
     \item \textbf{Seats of the year before} raise graduation (+1.1 to +1.9 pp per ten seats) more than seats of $t$; not a university- or field-wide shock, nor observable composition, and university spending per student does not change (\hyperlink{d5-leadlag-joint}{\color{blue}distributed lag}, \hyperlink{d5-tm1-finance-levels}{\color{blue}finances}). Still unexplained.
     \item \textbf{By program VA}: congestion only in the low-VA tercile ($-$0.5 pp, main and first three; not significant with the program set) (\hyperlink{d5-va-terciles}{\color{blue}terciles}).
 \end{itemize}
@@ -4901,7 +5146,7 @@ conditioning on positive exposure.
 \textbf{Question.} Ten more seats in $t-1$ raise graduation of the cohort entering in $t$ by 1.2--1.3 pp (\hyperlink{d5-leadlag-joint}{\color{blue}distributed lag}). A university- or field-wide shock (revenue, spending, staff), or a change in who enters?
 \vspace{-0.2cm}
 \[
-y_i = \textstyle\sum_{k=-3}^{3} \gamma_k Z_{p,t+k} + x_i'\delta + c_{pt}'\alpha + \phi_p + \text{time FE} + \phi_{ROL(i)} + e_i
+y_i = \textstyle\sum_{k=-3}^{3} \gamma_k Z_{p,t+k}/10 + x_i'\delta + c_{pt}'\alpha + \phi_p + \text{time FE} + \phi_{ROL(i)} + e_i
 \]
 \vspace{-0.35cm}
 \begin{columns}[T,onlytextwidth]
@@ -4924,6 +5169,36 @@ y_i = \textstyle\sum_{k=-3}^{3} \gamma_k Z_{p,t+k} + x_i'\delta + c_{pt}'\alpha 
 
 \vspace{0.05cm}
 \parbox{0.97\textwidth}{\tiny \textit{Notes:} Per ten seats, seats of $t-3$ to $t+3$ jointly; sample as in the distributed lag ((1) and (4) are its main-ROL estimates). ROL FE top 1 + univ.; $c_{pt}$ as in the results slide, in every column. Predicted graduation: fitted on PSU, NEM, female, school type; PSU and predicted graduation without individual controls. SE by program-year.}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/52b_design5_leadlag_composition.do (issue #10)
+\begin{frame}[label=d5-app-leadlag-comp]{Appendix: Design V, entering-cohort composition (distributed lag)}
+\vspace{-0.2cm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.5\textwidth}
+\centering
+{\tiny \textbf{PSU, + university, field $\times$ year FE}}\\
+\includegraphics[width=0.56\linewidth]{../../output/inframarginal/figures/im_d5_leadlag_psu_s3.pdf}\\
+{\tiny \textbf{NEM, with program-year controls}}\\
+\includegraphics[width=0.56\linewidth]{../../output/inframarginal/figures/im_d5_leadlag_nem_s2.pdf}
+\end{column}
+\begin{column}{0.5\textwidth}
+\centering
+{\tiny \textbf{Predicted graduation, + university, field $\times$ year FE}}\\
+\includegraphics[width=0.56\linewidth]{../../output/inframarginal/figures/im_d5_leadlag_yhat_s3.pdf}\\
+{\tiny \textbf{NEM, + university, field $\times$ year FE}}\\
+\includegraphics[width=0.56\linewidth]{../../output/inframarginal/figures/im_d5_leadlag_nem_s3.pdf}
+\end{column}
+\end{columns}
+
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \item With U, F $\times$ yr, seats in $t-1$: PSU $-$0.14 to $-$0.05 (ns); predicted graduation +0.02 to +0.06 pp. NEM rises a little (0.14--0.36 points, significant in some columns): it is behind the small rise in predicted graduation.
+\end{itemize}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} As the \hyperlink{d5-leadlag-comp}{\color{blue}main slide}; bars: 95\% CI. NEM in points. \hyperlink{d5-leadlag-comp}{\color{blue}$\leftarrow$ Main}}
 \end{frame}
 
 %--------------------------------------------------------
@@ -4956,6 +5231,189 @@ Same balance regressions as the main balance slide, $x_i = g\,Z_{pt} + \psi_p + 
 
 \vspace{0.05cm}
 \parbox{0.97\textwidth}{\tiny \textit{Notes:} \textbf{Units}: mean in the row's unit; coefficients = change in that unit per ten seats (pp for \% rows). Program and year FE in every column plus the ROL FE in the header; no controls, no program trends. Each column keeps its own non-singleton sample. SE clustered by program-year.}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/56_design5_balance_cpt_onebyone.do (issue #10)
+\begin{frame}[label=d5-app-balance-cpt-drop]{Appendix: Design V, dropping one program-year control at a time}
+{\scriptsize The balance regressions of the \hyperlink{d5-balance-cpt}{\color{blue}control slide}, starting from all ten program-year controls (specification (b)) and dropping one at a time: $x_i = g\,Z_{pt} + [\text{controls}] + \text{FE} + \psi_{ROL(i)} + u_i$, $g$ per ten seats.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.45\textheight}
+\input{../../output/inframarginal/tables/im_d5_balance_cpt_drop.tex}
+\end{adjustbox}
+
+\vspace{0.02cm}
+\raggedright
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Demand variables substitute for each other}: dropping any one of the four leaves the index at 0.013--0.017 (first three / program set; 0.016/0.015 with all ten). Only dropping years of institutional accreditation moves it (0.021/0.022).
+\end{itemize}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Index: predicted graduation from PSU, NEM, female, school type, BEA and applications in the ROL (pp). NEM and PSU in points. Each control enters with its missing indicator. Samples as in the \hyperlink{d5-balance}{\color{blue}balance table}. SE clustered by program-year. \hyperlink{d5-balance-cpt}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/62_design5_two_controls.do (issue #10)
+\begin{frame}[label=d5-app-two-ctrl]{Appendix: Design V, balance with none, two or ten program-year controls}
+{\scriptsize Index, NEM and PSU with no program-year controls, with the two that matter (log applicants in $t-1$, years of institutional accreditation) or with all ten.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=0.92\textwidth, max totalheight=0.62\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_two_controls_balance.tex}
+\end{adjustbox}
+\par\vspace{0.12cm}
+\raggedright
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Change per ten seats. Program and ROL FE in every column; each ROL its own non-singleton sample. SE by program-year. \hyperlink{d5-two-ctrl-balance}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/59c_design5_balance_index_psu_quantiles.do (issue #10)
+\begin{frame}[label=d5-app-balance-index-psuq]{Appendix: Design V, balance index built with PSU quantiles}
+{\scriptsize The balance index (predicted graduation from all covariates) is fitted linearly in PSU. Refit with dummies for PSU quintiles or deciles (within year) and re-run its balance regression, no PSU control.\par}
+\vspace{0.1cm}
+\centering
+\begin{adjustbox}{max width=\textwidth}
+\input{../../output/inframarginal/tables/im_d5_balance_index_psuq.tex}
+\end{adjustbox}
+
+\vspace{0.15cm}
+\raggedright
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item The flexible index barely changes the fit ($R^2$ 0.030 $\to$ 0.032; correlation with the linear index 0.96).
+    \item Only with U, F $\times$ yr does it matter: the index goes to about zero under every ROL (main 0.018* $\to$ 0.007). In (a) and (b) it is the same as with linear PSU.
+\end{itemize}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Per ten seats, pp. Same students as the \hyperlink{d5-balance}{\color{blue}balance table} (PSU not missing; each ROL its own non-singleton sample). The PSU-linear row reproduces its index row. SE by program-year. \hyperlink{d5-balance-psu}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/59b_design5_balance_psu_quantiles.do (issue #10)
+\begin{frame}[label=d5-app-balance-psu-q5]{Appendix: Design V, balance holding PSU fixed by quintiles}
+{\scriptsize Graduation may not be linear in PSU. The \hyperlink{d5-balance-psu}{\color{blue}balance table controlling for PSU} with dummies for PSU quintiles (within year; missing PSU, its own category) instead of the linear score.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.48\textheight}
+\input{../../output/inframarginal/tables/im_d5_balance_psu_q5.tex}
+\end{adjustbox}
+
+\vspace{0.02cm}
+\raggedright
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{With U, F $\times$ yr} (3, 6, 9) nothing is significant but applications in the ROL. First three and program set: NEM 0.03, index 0.007 and $-$0.004 (linear PSU: 0.07--0.08, 0.011 and 0.000).
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Main ROL} (3): NEM 0.15, index 0.016, no longer significant. Without U, F $\times$ yr, NEM stays imbalanced, as with linear PSU. Deciles: same.
+\end{itemize}
+\end{column}
+\end{columns}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Change per ten seats in each row's unit (pp for \% rows). Index: predicted graduation from all covariates but PSU. --: absorbed by the ROL FE. SE by program-year. Deciles: \hyperlink{d5-app-balance-psu-q10}{\color{blue}next slide}; 2SLS: \hyperlink{d5-results-psu-q}{\color{blue}all specifications}. \hyperlink{d5-balance-psu}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/59b_design5_balance_psu_quantiles.do (issue #10)
+\begin{frame}[label=d5-app-balance-psu-q10]{Appendix: Design V, balance holding PSU fixed by deciles}
+{\scriptsize The \hyperlink{d5-balance-psu}{\color{blue}balance table controlling for PSU} with dummies for PSU deciles (within year; missing PSU, its own category) instead of the linear score.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.58\textheight}
+\input{../../output/inframarginal/tables/im_d5_balance_psu_q10.tex}
+\end{adjustbox}
+
+\vspace{0.05cm}
+\raggedright
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item As with \hyperlink{d5-app-balance-psu-q5}{\color{blue}quintiles}: with U, F $\times$ yr (3, 6, 9) nothing is significant but applications in the ROL; without it, NEM stays imbalanced.
+\end{itemize}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Change per ten seats in each row's unit (pp for \% rows). Index: predicted graduation from all covariates but PSU. --: absorbed by the ROL FE. SE by program-year. \hyperlink{d5-balance-psu}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/60_design5_heterogeneity_size_selectivity.do (issue #10)
+\begin{frame}[label=d5-app-het-size]{Appendix: Design V, heterogeneity by program size, every outcome}
+\centering
+\begin{adjustbox}{max width=0.95\textwidth, max totalheight=0.74\textheight}
+\input{../../output/inframarginal/tables/im_d5_het_size_sel.tex}
+\end{adjustbox}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} 2SLS in each group, pp per ten entrants. Groups: mean entrants of the program in 2007--2016, below / above the median (52). Difference: large $-$ small, SE $\sqrt{se_1^2+se_0^2}$. First stage: entrants per seat [KP F]. SE by program-year. \hyperlink{d5-het-size}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/60b_design5_heterogeneity_selectivity_terciles.do (issue #10)
+\begin{frame}[label=d5-app-het-sel]{Appendix: Design V, selectivity terciles by admission cutoff}
+{\scriptsize The \hyperlink{d5-het-sel}{\color{blue}selectivity slide} with programs classified by their admission cutoff (min weighted score among admitted, mean of 2007--2009; first three years if later) instead of the admitted PSU. 2SLS on cohorts 2007--2016.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=0.92\textwidth, max totalheight=0.62\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_het_cut_deck.tex}
+\end{adjustbox}
+\par\vspace{0.12cm}
+\raggedright
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item Same as with the admitted PSU (correlation 0.94; 82\% of programs in the same tercile): only the most selective tercile is precise; no difference is significant.
+\end{itemize}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} Mean cutoff by tercile: 499 / 564 / 642. Controls and FE as in the \hyperlink{d5-het-size}{\color{blue}size slide}. SE by program-year. \hyperlink{d5-het-sel}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/58c_design5_transfers_retakes_byyear.do (issue #10; t+1 rows from 58)
+\begin{frame}[label=d5-app-switch-byyear]{Appendix: Design V, switching program year by year}
+{\scriptsize The switching rows of the \hyperlink{d5-switch-psu}{\color{blue}switching slide}, split by year and by destination. A first switch in $t+2$ counts students in another program in $t+2$ who were still in the origin program (or not enrolled) in $t+1$; the two add up to the switch within two years.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.50\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_switch_byyear.tex}
+\end{adjustbox}
+\par\vspace{0.1cm}
+\raggedright
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{$t+1$}: no effect, but switches to another institution under the program set (0.10--0.11**). \textbf{First switch in $t+2$}: slightly down under the main and first-three ROL ($-$0.10 to $-$0.16, significant in five of six columns; mostly within the institution; 9\% mean); within two years, no effect.
+\end{itemize}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} pp per ten entrants; mean in \%. Students enrolled in the program in $t$ whose origin program is found in the MINEDUC enrollment. Not enrolled: in no higher-education program. SE by program-year. \hyperlink{d5-switch-psu}{\color{blue}$\leftarrow$ Main}}
+\end{frame}
+
+%--------------------------------------------------------
+% code/04_rdd/Inframarginals/58c_design5_transfers_retakes_byyear.do (issue #10; t+1 and two-year rows from 58)
+\begin{frame}[label=d5-app-psu-byyear]{Appendix: Design V, taking and registering for the PSU year by year}
+{\scriptsize The PSU rows of the \hyperlink{d5-switch-psu}{\color{blue}switching slide}, split by year. Took the PSU: valid score, i.e.\ language-math and at least one elective (history or science) above zero. Registered: as the RDD outcome.\par}
+\vspace{0.02cm}
+\centering
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.45\textheight, valign=t}
+\input{../../output/inframarginal/tables/im_d5_psu_retake_byyear.tex}
+\end{adjustbox}
+\par\vspace{0.1cm}
+\raggedright
+\scriptsize
+\begin{itemize}
+    \setlength{\itemsep}{1pt}
+    \item \textbf{Most of the retake is in $t+1$}: 0.09--0.20 pp on a 15\% mean; in $t+2$, 0.03--0.08 on 5--6\%. Registration rises less than taking (main ROL: 0.05--0.09, ns).
+    \item 22.5\% register and 19.2\% take it: the gap is students who register but do not show up. Requiring an elective drops only 0.2\% of takers.
+\end{itemize}
+
+\parbox{0.97\textwidth}{\tiny \textit{Notes:} pp per ten entrants; mean in \%. All students in the 2SLS sample. SE by program-year. \hyperlink{d5-switch-psu}{\color{blue}$\leftarrow$ Main}}
 \end{frame}
 
 %--------------------------------------------------------

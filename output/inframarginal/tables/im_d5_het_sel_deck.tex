@@ -1,0 +1,38 @@
+\begin{tabular}{l*{6}{c}}
+\toprule
+ROL FE & \multicolumn{2}{c}{Top 1 + univ. (main)} & \multicolumn{2}{c}{First three pref.} & \multicolumn{2}{c}{Program set} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Program-year controls & Yes & Yes & Yes & Yes & Yes & Yes \\
+Time FE & Year & U, F \(\times\) yr & Year & U, F \(\times\) yr & Year & U, F \(\times\) yr \\
+\midrule
+\multicolumn{7}{l}{\textit{2SLS: graduation, enrolled program (pp per ten entrants)}} \\
+\quad Tercile 1 (least selective) &  0.199 & -0.675 &  0.483 &  0.577 & -0.088 & -0.307 \\
+ & (0.470) & (0.497) & (0.588) & (0.718) & (0.732) & (0.998) \\
+\quad Tercile 2 &  0.385 & -0.469 & -0.261 & -1.141\sym{*} & -0.439 & -1.120 \\
+ & (0.455) & (0.441) & (0.598) & (0.597) & (0.806) & (0.782) \\
+\quad Tercile 3 (most selective) &  0.353 &  0.126 &  0.407 &  0.253 &  0.894\sym{*} &  0.649\sym{*} \\
+ & (0.405) & (0.311) & (0.415) & (0.310) & (0.477) & (0.338) \\
+\quad Difference T3 \(-\) T1 &  0.154 &  0.801 & -0.076 & -0.324 &  0.982 &  0.957 \\
+ & (0.621) & (0.586) & (0.719) & (0.782) & (0.874) & (1.054) \\
+\midrule
+\multicolumn{7}{l}{\textit{2SLS: graduation, any university (pp per ten entrants)}} \\
+\quad Tercile 1 (least selective) &  0.518 &  0.502 &  0.579 &  1.260 & -0.250 &  0.284 \\
+ & (0.386) & (0.487) & (0.526) & (0.795) & (0.719) & (1.103) \\
+\quad Tercile 2 &  0.436 &  0.438 & -0.079 & -0.425 & -0.515 & -0.610 \\
+ & (0.335) & (0.363) & (0.379) & (0.460) & (0.608) & (0.715) \\
+\quad Tercile 3 (most selective) &  0.367\sym{***} &  0.302\sym{***} &  0.327\sym{***} &  0.286\sym{***} &  0.444\sym{***} &  0.342\sym{**} \\
+ & (0.124) & (0.101) & (0.126) & (0.109) & (0.162) & (0.136) \\
+\quad Difference T3 \(-\) T1 & -0.151 & -0.200 & -0.252 & -0.974 &  0.693 &  0.058 \\
+ & (0.406) & (0.498) & (0.541) & (0.802) & (0.737) & (1.112) \\
+\midrule
+\multicolumn{7}{l}{\textit{First stage: entrants per seat [KP F]}} \\
+\quad Tercile 1 (least selective) & 0.371 [ 164] & 0.357 [ 168] & 0.332 [ 100] & 0.301 [ 123] & 0.322 [  96] & 0.284 [ 131] \\
+\quad Tercile 2 & 0.477 [ 444] & 0.508 [ 537] & 0.454 [ 265] & 0.468 [ 349] & 0.436 [ 210] & 0.455 [ 305] \\
+\quad Tercile 3 (most selective) & 0.962 [1022] & 0.939 [1590] & 0.963 [ 974] & 0.932 [1586] & 0.967 [ 857] & 0.925 [1293] \\
+\midrule
+\multicolumn{7}{l}{\textit{Students}} \\
+\quad Tercile 1 (least selective) &    56,738 &    56,738 &    32,149 &    32,147 &    17,689 &    17,680 \\
+\quad Tercile 2 &    99,138 &    99,138 &    66,145 &    66,145 &    31,394 &    31,394 \\
+\quad Tercile 3 (most selective) &   171,627 &   171,627 &   142,673 &   142,673 &    71,661 &    71,661 \\
+\bottomrule
+\end{tabular}
